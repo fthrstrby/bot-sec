@@ -16,9 +16,10 @@ logger = logging.getLogger(__name__)
 
 # --- 2. CONFIG UTAMA ---
 # Saran: Di Railway, ganti ini dengan os.getenv('NAMA_VAR')
-API_ID = 31560960 
-API_HASH = '00bf63fc4eca476cfb11ce8bfb561cd5' 
+API_ID = 39653443 
+API_HASH = '6334cabd040e894f40f230c8a42286ab' 
 MAIN_BOT_TOKEN = '8605602270:AAG_DVEAEr2EV29CU8vjT0R7GgCVkbP-K8k' 
+
 
 CHANNELS_TO_WATCH = [
     '@affectionadr', -1002551087578, -1001525948158, -1001611324665, -1001475463454,
