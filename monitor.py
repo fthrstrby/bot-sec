@@ -8,6 +8,9 @@ from telethon.sessions import StringSession
 from telethon.errors import FloodWaitError, AuthKeyDuplicatedError
 
 # --- 1. LOGGING SETUP ---
+
+user_bot_tasks = {}
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
@@ -147,7 +150,9 @@ async def start_user_bot(user_id, bot_token):
     except Exception as e:
         logger.error(f"🔴 Bot User {user_id} Offline/Error: {e}")
         user_bot_instances.pop(user_id, None)
-
+    finally:
+        user_bot_instances.pop(user_id, None)
+        user_bot_tasks.pop(user_id, None)
 # --- 7. MAIN BOT REGISTRATION ---
 @main_bot.on(events.NewMessage(pattern='/register'))
 async def registration_handler(event):
@@ -168,7 +173,9 @@ async def registration_handler(event):
                 conn.commit()
             
             reload_cache()
-            asyncio.create_task(start_user_bot(uid, token))
+            if uid not in user_bot_tasks:
+                task = asyncio.create_task(start_user_bot(uid, token))
+                user_bot_tasks[uid] = task
             await conv.send_message("🎉 **Registrasi Berhasil!** Bot Anda sudah aktif memantau channel.")
         except asyncio.TimeoutError:
             await conv.send_message("⏰ Waktu habis. Silakan ulangi /register.")
